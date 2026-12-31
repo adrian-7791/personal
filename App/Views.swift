@@ -775,8 +775,7 @@ struct Clutches: View {
     @State private var message = ""
     @State private var busy = false
     @State private var bars: [Int] = []
-    @State private var ask1 = false
-    @State private var ask2 = false
+    @State private var ask = false
 
     var body: some View {
         ScrollView {
@@ -835,7 +834,7 @@ struct Clutches: View {
                 .foregroundStyle(darkRed).padding().frame(maxWidth: .infinity, alignment: .leading)
                 .background(cardGray, in: .rect(cornerRadius: 16))
                 // activ doar după citire, ca valorile vechi să rămână în Jurnal
-                Button { ask1 = true } label: {
+                Button { ask = true } label: {
                     Text("Resetare adaptări")
                         .font(.headline).foregroundStyle(.white)
                         .frame(maxWidth: .infinity).padding(.vertical, 16)
@@ -847,15 +846,9 @@ struct Clutches: View {
             }
             .padding()
         }
-        .onChange(of: obd.link) { _, l in if l != .on { values = []; bars = []; message = ""; ask1 = false; ask2 = false } }
+        .onChange(of: obd.link) { _, l in if l != .on { values = []; bars = []; message = ""; ask = false } }
         .navigationTitle("Transmisie")
-        .alert("Ștergi adaptările cutiei?", isPresented: $ask1) {
-            Button("Continuă", role: .destructive) {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { ask2 = true }
-            }
-            Button("Renunță", role: .cancel) {}
-        } message: { Text("Cutia va trebui să învețe din nou.") }
-        .alert("Ești sigur? Nu se poate anula.", isPresented: $ask2) {
+        .alert("Ștergi adaptările cutiei?", isPresented: $ask) {
             Button("Da, resetează", role: .destructive) {
                 busy = true
                 Task {
@@ -865,7 +858,7 @@ struct Clutches: View {
                 }
             }
             Button("Renunță", role: .cancel) {}
-        }
+        } message: { Text("Cutia uită tot ce a învățat și trebuie să învețe din nou. Nu se poate anula.") }
     }
 }
 
@@ -874,7 +867,6 @@ struct Battery: View {
     @State private var message = ""
     @State private var busy = false
     @State private var ask = false
-    @State private var ask2 = false
     @State private var type = "AGM 90 Ah"
     private let types = ["AGM 70 Ah", "AGM 80 Ah", "AGM 90 Ah", "AGM 92 Ah", "AGM 105 Ah", "Normală 55 Ah", "Normală 70 Ah", "Normală 80 Ah", "Normală 90 Ah"]
 
@@ -939,18 +931,12 @@ struct Battery: View {
             }
             .padding()
         }
-        .onChange(of: obd.link) { _, l in if l != .on { message = ""; ask = false; ask2 = false } }
+        .onChange(of: obd.link) { _, l in if l != .on { message = ""; ask = false } }
         .navigationTitle("Test baterie IBS")
         .alert("Ai schimbat bateria?", isPresented: $ask) {
-            Button("Continuă", role: .destructive) {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { ask2 = true }
-            }
-            Button("Renunță", role: .cancel) {}
-        } message: { Text("Doar după montarea unei baterii noi, de același tip și capacitate.") }
-        .alert("Ești sigur? Nu se poate anula.", isPresented: $ask2) {
             Button("Da, înregistrează", role: .destructive) { run { await obd.registerBattery() } }
             Button("Renunță", role: .cancel) {}
-        }
+        } message: { Text("Doar după montarea unei baterii noi, de același tip și capacitate. Nu se poate anula.") }
     }
 }
 
