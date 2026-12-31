@@ -531,7 +531,7 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
             let c = Calendar(identifier: .gregorian).dateComponents([.year, .month], from: date)
             month = UInt8(c.month ?? 15); year = UInt8((c.year ?? 2063) - 2000)
         }
-        let data: [UInt8] = [0x2E, 0x10, 0x01, id, 0x00, 0x64, 0x1F, 0x80, 0x00, 0x0F, 0xFF, month, year, 0xFF, 0x00]
+        let data: [UInt8] = [0x2E, 0x10, 0x01, 0x01, id, 0x64, 0x1F, 0x80, 0x00, 0x0F, 0xFF, month, year, 0xFF, 0x00]
         func hex(_ b: [UInt8]) -> String { b.map { String(format: "%02X", $0) }.joined() }
         let ecu = UInt8(a, radix: 16)!
         let frames = [hex([ecu, 0x10, 0x0F] + data[0..<5]),
