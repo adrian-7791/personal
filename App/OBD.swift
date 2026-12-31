@@ -519,10 +519,43 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
         return answered == 3 ? "" : "Unele module nu au răspuns. Trimite Jurnalul."
     }
 
-    // resetare individuală CBS: structura scrierii (2E 1001) nu este încă confirmată, deci nu se trimite nimic
-    @MainActor func resetService(_ code: String, _ date: Date) async -> String {
-        note("resetare service CBS \(code), următoarea \(stamp.string(from: date)): netrimisă (comandă neconfirmată)")
-        return "Nu s-a trimis nimic în mașină: comanda de resetare nu este încă confirmată."
+    // resetare individuală CBS (komb25/d70bx7a0, CBS_RESET = 2E 1001 + 12 octeți).
+    // Ordinea octeților e dedusă din șablonul din .prg. simulate = doar scrie în Jurnal.
+    @MainActor func resetService(_ code: String, _ date: Date, simulate: Bool) async -> String {
+        guard let id = UInt8(code, radix: 16) else { return "Cod necunoscut" }
+        // plăcuțele: DSC, uleiul: DDE, restul: bord
+        let a = id == 0x02 || id == 0x06 ? "29" : id == 0x01 ? "12" : "60"
+        // lună/an doar pentru lichid de frână și inspecție; altfel 0F 3F = neschimbat
+        var month: UInt8 = 0x0F, year: UInt8 = 0x3F
+        if id == 0x03 || id == 0x20 {
+            let c = Calendar(identifier: .gregorian).dateComponents([.year, .month], from: date)
+            month = UInt8(c.month ?? 15); year = UInt8((c.year ?? 2063) - 2000)
+        }
+        let data: [UInt8] = [0x2E, 0x10, 0x01, id, 0x00, 0x64, 0x1F, 0x80, 0x00, 0x0F, 0xFF, month, year, 0xFF, 0x00]
+        func hex(_ b: [UInt8]) -> String { b.map { String(format: "%02X", $0) }.joined() }
+        let ecu = UInt8(a, radix: 16)!
+        let frames = [hex([ecu, 0x10, 0x0F] + data[0..<5]),
+                      hex([ecu, 0x21] + data[5..<11]),
+                      hex([ecu, 0x22] + data[11..<15] + [0, 0])]
+        if simulate {
+            note("PROBĂ CBS \(code), nu s-a trimis nimic:\n\(hex(data))\n" + frames.joined(separator: "\n"))
+            return "Probă: comanda e în Jurnal. Nu s-a trimis nimic."
+        }
+        guard link == .on else { return "Conectează-te mai întâi" }
+        await lock()
+        let session = await long(a, "1003")
+        await mode(bmw: false)
+        for c in ["ATSH6F1", "ATCAF0", "ATCRA6" + a] { await send(c) }
+        var reply = ""
+        if await send(frames[0]).contains("6\(a)F13000") {
+            await send(frames[1])
+            reply = await send(frames[2], wait: 8)
+        }
+        for c in ["ATCAF1", "ATAR", "ATSH7DF"] { await send(c) }
+        locked = false
+        note("reset CBS \(code) la \(a): 1003 ← \(session); \(hex(data)) ← \(reply)")
+        return reply.contains("6E1001") ? "Resetare acceptată. Apasă Start ca să verifici."
+            : "Resetare neconfirmată. Trimite Jurnalul."
     }
 
     // date senzor baterie (22 402B): deocamdată doar în Jurnal

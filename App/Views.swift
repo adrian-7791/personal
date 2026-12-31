@@ -1112,7 +1112,7 @@ struct ServiceIntervals: View {
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Detalii procedură").font(.headline)
-                    Text("• Contact pus. Atinge un element pentru resetare. Comanda de scriere nu este încă activă.")
+                    Text("• Contact pus. Atinge un element pentru resetare. Comanda de scriere este netestată: încearcă întâi Proba.")
                 }
                 .padding().frame(maxWidth: .infinity, alignment: .leading)
                 .background(cardGray, in: .rect(cornerRadius: 16))
@@ -1149,6 +1149,9 @@ struct ServiceReset: View {
             }
             .disabled(obd.link != .on)
             .opacity(obd.link == .on ? 1 : 0.4)
+            Button("Probă (doar Jurnal)") {
+                Task { message = await obd.resetService(item.id, date, simulate: true) }
+            }
             if !message.isEmpty { Text(message).font(.footnote).foregroundStyle(darkRed) }
         }
         .padding()
@@ -1161,7 +1164,7 @@ struct ServiceReset: View {
         }
         .alert("Ești sigur? Nu se poate anula.", isPresented: $ask2) {
             Button("Da, resetează", role: .destructive) {
-                Task { message = await obd.resetService(item.id, date) }
+                Task { message = await obd.resetService(item.id, date, simulate: false) }
             }
             Button("Renunță", role: .cancel) {}
         }
