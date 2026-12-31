@@ -176,6 +176,12 @@ private struct ModuleTree: View {
     let sx: CGFloat
     let sy: CGFloat
 
+    private func box(_ node: Node, _ fill: Color) -> some View {
+        Text(node.name).font(.system(size: 11 * min(sx, sy), weight: .semibold)).foregroundStyle(.white)
+            .frame(width: node.w * sx, height: layout.box * sy)
+            .background(fill)
+    }
+
     // gri = nescanat, roșu = nu răspunde, galben = cu erori, verde = fără erori
     private func color(_ a: String) -> Color {
         if a.isEmpty { return rgb(0x8a8a8a) }
@@ -187,21 +193,33 @@ private struct ModuleTree: View {
         return obd.counts[a] == nil ? rgb(0x8a8a8a) : rgb(0x2e6b1f)
     }
 
+    // modulul apare după ce a fost citit; dacă nu răspunde, după ce scanarea a trecut de adresa lui
+    private func visible(_ a: String) -> Bool {
+        guard obd.link == .on, !obd.found.isEmpty else { return false }
+        if a.isEmpty || obd.found.contains(a) { return true }
+        return (Int(a, radix: 16) ?? 0) <= obd.scanned
+    }
+
     var body: some View {
         ZStack(alignment: .topLeading) {
             rgb(0x5f8f8c).frame(width: layout.size.width * sx, height: layout.bar * sy)
-            ForEach(layout.buses.indices, id: \.self) { i in
-                busPath(layout.buses[i].path, sx, sy).stroke(rgb(layout.buses[i].color), lineWidth: 2)
-            }
-            ForEach(layout.nodes) { node in
-                NavigationLink { Faults(obd: obd, address: node.address) } label: {
-                    Text(node.name).font(.system(size: 11 * min(sx, sy), weight: .semibold)).foregroundStyle(.white)
-                        .frame(width: node.w * sx, height: layout.box * sy)
-                        .background(node.name == "TRSVC" && !obd.found.isEmpty ? rgb(0x9b2c2c) : color(node.address))
+            // liniile apar odată cu primul modul citit
+            if obd.link == .on && !obd.found.isEmpty {
+                ForEach(layout.buses.indices, id: \.self) { i in
+                    busPath(layout.buses[i].path, sx, sy).stroke(rgb(layout.buses[i].color), lineWidth: 2)
                 }
-                .buttonStyle(.plain)
-                .disabled(node.address.isEmpty)
-                .offset(x: node.x * sx, y: node.y * sy)
+            }
+            ForEach(layout.nodes.filter { visible($0.address) }) { node in
+                if node.address.isEmpty {
+                    // TRSVC: roșu deschis, ca în ISTA
+                    box(node, rgb(0xf06a6a)).offset(x: node.x * sx, y: node.y * sy)
+                } else {
+                    NavigationLink { Faults(obd: obd, address: node.address) } label: {
+                        box(node, color(node.address))
+                    }
+                    .buttonStyle(.plain)
+                    .offset(x: node.x * sx, y: node.y * sy)
+                }
             }
         }
         .frame(width: layout.size.width * sx, height: layout.size.height * sy, alignment: .topLeading)
@@ -228,13 +246,12 @@ struct Modules: View {
         }
     }
 
-    // VIN-ul apare doar când aplicația este conectată
-    @ViewBuilder
+    // VIN scurt / model / motorizare / motor; locul rămâne rezervat, ca bara să nu se miște
     private var vinLine: some View {
-        if obd.link == .on && !obd.vin.isEmpty {
-            Text(obd.vin).font(.footnote.monospaced().bold()).textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 8)
-        }
+        let show = obd.link == .on && !obd.vin.isEmpty
+        return Text(show ? "VIN.\(obd.vin.suffix(7))/F31/320d/B47" : " ")
+            .font(.footnote.monospaced().bold()).textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 8)
     }
 
     private func tall(_ size: CGSize) -> some View {
