@@ -11,6 +11,8 @@ targets:
       properties:
         CFBundleDisplayName: ISTA+ Mobile
         UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSBluetoothAlwaysUsageDescription: Conectare la adaptorul vLinker
         NSSupportsLiveActivities: true
