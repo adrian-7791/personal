@@ -140,8 +140,14 @@ private struct CodingModule: View {
                 }
                 Text("Doar citire, nu se scrie nimic în mașină. Fă backup înainte de orice codare.").font(.footnote).foregroundStyle(.secondary)
             }
-            if address == "60", let blocks = obd.codingBlocks[address], !blocks.isEmpty {
-                KombiList(items: kombiItems(blocks))
+            if let file = ["60": "KOMBI", "63": "HU"][address], let blocks = obd.codingBlocks[address], !blocks.isEmpty {
+                Section("Funcții uzuale") {
+                    ForEach(codingItems(blocks, file)) { LabeledContent($0.name, value: $0.value) }
+                    Text("Nume neconfirmate. Doar citire.").font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+            if let blocks = obd.codingBlocks[address], !blocks.isEmpty {
+                NavigationLink("Expert (toți parametrii)") { ExpertView(address: address, blocks: blocks) }
             }
             if let blocks = obd.codingBlocks[address], !blocks.isEmpty {
                 Section("Blocuri citite: \(blocks.count)") {
@@ -195,24 +201,6 @@ private struct CodingRows: View {
 }
 
 // temperatura afișată sus în paginile de service, cu loc liber dedesubt
-private struct KombiList: View {
-    let items: [CodingItem]
-    @State private var query = ""
-
-    var body: some View {
-        let found = items.filter { query.isEmpty || $0.name.localizedStandardContains(query) }
-        Section("Codări cu nume") {
-            TextField("Caută…", text: $query).autocorrectionDisabled()
-            ForEach(Array(Set(found.map(\.block))).sorted(), id: \.self) { b in
-                DisclosureGroup(kombiCategories[b] ?? b) {
-                    ForEach(found.filter { $0.block == b }) { LabeledContent($0.name, value: $0.value).font(.caption) }
-                }
-            }
-            Text("Nume neconfirmate pentru versiunea bordului.").font(.footnote).foregroundStyle(.secondary)
-        }
-    }
-}
-
 struct VoltBadge: View {
     @ObservedObject var obd: OBD
 
@@ -222,6 +210,67 @@ struct VoltBadge: View {
                 .font(.caption2.bold()).padding(.horizontal, 8).padding(.vertical, 4)
                 .background(v >= 12 ? Color.green : Color.red, in: Capsule())
                 .foregroundStyle(.white).padding(.trailing, 8).allowsHitTesting(false)
+        }
+    }
+}
+
+private let expertFiles = ["60": "KOMBI_all", "63": "HU_all"]
+
+private let expertTitles: [String: [String: String]] = [
+    "60": ["3000": "Afișaj", "3001": "Mesaje Check Control", "3003": "Dotările mașinii", "3004": "Monitorizare erori",
+           "3005": "Rezervor", "3006": "Temperatură exterioară", "3007": "Iluminare bord", "3008": "Unități și limbă",
+           "3009": "Service (CBS)", "300A": "Serie șasiu", "300B": "Parametri bord", "300C": "ECO și moduri de condus",
+           "3110": "Head-Up Display"],
+    "63": ["3000": "Interfață iDrive", "3001": "Camere și periferice", "3002": "Audio, radio, trafic",
+           "3003": "Telefon și online", "3004": "Setări sistem", "3005": "Ecran", "3006": "Navigație", "3007": "Limbă",
+           "3008": "FES", "3009": "Efficient Dynamics", "300A": "Comenzi vocale", "300B": "Comenzi tactile",
+           "300C": "Head-Up Display", "300D": "Bord", "300E": "TL ID", "300F": "CAF ID", "3010": "Semnătură"]
+]
+
+private struct ExpertView: View {
+    let address: String
+    let blocks: [String]
+    @State private var query = ""
+    @State private var items: [CodingItem] = []
+
+    var body: some View {
+        List {
+            if query.isEmpty {
+                ForEach(blocks, id: \.self) { line in
+                    let block = String(line.prefix(4))
+                    DisclosureGroup(title(block)) {
+                        let found = items.filter { $0.block == block }
+                        if found.isEmpty {
+                            Text(line).font(.caption2.monospaced()).textSelection(.enabled)
+                        } else {
+                            ForEach(found) { row($0) }
+                        }
+                    }
+                }
+            } else {
+                let found = items.filter { $0.name.localizedStandardContains(query) }
+                Section("Rezultate: \(found.count)") {
+                    ForEach(found) { row($0) }
+                }
+            }
+            Text("Nume neconfirmate. Doar citire.").font(.footnote).foregroundStyle(.secondary)
+        }
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Caută codare")
+        .autocorrectionDisabled()
+        .navigationTitle("Expert")
+        .onAppear {
+            if let file = expertFiles[address] { items = codingItems(blocks, file) }
+        }
+    }
+
+    private func title(_ block: String) -> String {
+        (expertTitles[address]?[block] ?? "Bloc") + " · " + block
+    }
+
+    private func row(_ item: CodingItem) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(item.name).font(.caption)
+            Text("\(item.value)  ·  \(item.block)").font(.caption2).foregroundStyle(.secondary)
         }
     }
 }

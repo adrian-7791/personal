@@ -6,7 +6,7 @@ struct CodingItem: Identifiable {
 }
 
 // nume și valori din KOMBI.csv; doar afișare
-func kombiItems(_ lines: [String]) -> [CodingItem] {
+func codingItems(_ lines: [String], _ file: String) -> [CodingItem] {
     var blocks: [String: [UInt8]] = [:]
     for line in lines {
         let p = line.split(separator: "=").map(String.init)
@@ -14,7 +14,7 @@ func kombiItems(_ lines: [String]) -> [CodingItem] {
         let h = Array(p[1])
         blocks[p[0]] = stride(from: 0, to: h.count - 1, by: 2).compactMap { UInt8(String(h[$0...$0+1]), radix: 16) }
     }
-    guard let url = Bundle.main.url(forResource: "KOMBI", withExtension: "csv"),
+    guard let url = Bundle.main.url(forResource: file, withExtension: "csv"),
           let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
     var items: [CodingItem] = []
     for (i, row) in text.split(whereSeparator: \.isNewline).enumerated() {
@@ -29,6 +29,3 @@ func kombiItems(_ lines: [String]) -> [CodingItem] {
     return items
 }
 
-let kombiCategories = ["3000": "Afișaj", "3001": "Mesaje Check Control", "3003": "Dotări", "3004": "ERM",
-    "3005": "Rezervor", "3006": "Temperatură exterioară", "3007": "Iluminare bord", "3008": "Unități",
-    "3009": "Service (CBS)", "300B": "Parametri bord", "300C": "ECO", "3110": "HUD"]
