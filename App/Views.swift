@@ -97,65 +97,107 @@ private let codings: [(module: String, title: String, steps: String)] = [
 
 struct Coding: View {
     @ObservedObject var obd: OBD
-    @State private var query = ""
 
     var body: some View {
-        let modules = codings.map(\.module).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
-        let found = codings.filter { ($0.module + $0.title + $0.steps).localizedStandardContains(query) }
         NavigationStack {
             List {
-                if query.isEmpty {
-                    ForEach(modules, id: \.self) { module in
-                        NavigationLink {
-                            List {
-                                BackupSection(obd: obd, module: module)
-                                CodingRows(items: codings.filter { $0.module == module })
+                Section {
+                    if let p = obd.progress {
+                        ProgressView(value: p)
+                        Text("Identific modulele: \(Int(p * 100))%").font(.footnote)
+                        Button("Oprește", role: .destructive) { obd.cancelScan() }
+                    } else {
+                        Button("Identifică modulele") { Task { await obd.scan() } }
+                            .disabled(obd.backupProgress != nil)
+                    }
+                    if obd.link != .on { Text("Conectează-te mai întâi.").font(.footnote).foregroundStyle(.secondary) }
+                }
+                if !obd.found.isEmpty {
+                    Section("Module identificate: \(obd.found.count)") {
+                        ForEach(obd.found, id: \.self) { a in
+                            NavigationLink {
+                                CodingModule(obd: obd, address: a)
+                            } label: {
+                                Label("\(ecu(a).title) (\(a))", systemImage: ecu(a).icon)
                             }
-                                .navigationTitle(module.components(separatedBy: " (")[0])
-                        } label: {
-                            LabeledContent(module, value: "\(codings.filter { $0.module == module }.count)")
                         }
                     }
-                } else {
-                    ForEach(modules, id: \.self) { module in
-                        let items = found.filter { $0.module == module }
-                        if !items.isEmpty { Section(module) { CodingRows(items: items) } }
-                    }
                 }
-                Text("Listă orientativă, neverificată. Fă backup înainte de orice codare.").font(.footnote).foregroundStyle(.secondary)
+                Section {
+                    NavigationLink("Ghid codări (orientativ)") { CodingGuide() }
+                    Text("Doar citire. Nu se scrie nimic în mașină.").font(.footnote).foregroundStyle(.secondary)
+                }
             }
-            .searchable(text: $query)
             .navigationTitle("Codări")
         }
     }
 }
 
-private struct BackupSection: View {
+private struct CodingModule: View {
     @ObservedObject var obd: OBD
-    let module: String
+    let address: String
 
     var body: some View {
-        let addresses = ["FEM_BODY": "40", "KOMBI": "60", "HU_NBT": "63", "REM": "72", "IHKA": "78", "ACSM": "01"]
-        if let a = addresses[module.components(separatedBy: " ")[0]] {
-            Section("Backup codare") {
+        List {
+            Section("Citire codare") {
                 if let p = obd.backupProgress {
                     ProgressView(value: p)
-                    Text("\(Int(p * 100))% · ține aplicația deschisă").font(.footnote)
-                    Button("Oprește", role: .destructive) { obd.backupCancel = true }
+                    if obd.backupModule == address {
+                        Text("\(Int(p * 100))% · ține aplicația deschisă").font(.footnote)
+                        Button("Oprește", role: .destructive) { obd.backupCancel = true }
+                    } else {
+                        Text("Se citește alt modul. Așteaptă să termine.").font(.footnote)
+                    }
                 } else {
-                    Button("Citește și salvează") { Task { await obd.backupCoding(a) } }
+                    Button("Citește codarea") { Task { await obd.backupCoding(address, name: ecu(address).title) } }
+                        .disabled(obd.progress != nil)
                 }
-                if !obd.backupMessage.isEmpty { Text(obd.backupMessage).font(.footnote) }
-                ForEach([a + " original", a + " ultimul", "FA original", "FA ultimul"], id: \.self) { kind in
+                if obd.backupModule == address && !obd.backupMessage.isEmpty { Text(obd.backupMessage).font(.footnote) }
+                ForEach([address + " original", address + " ultimul", "FA original", "FA ultimul"], id: \.self) { kind in
                     let parts = kind.split(separator: " ").map(String.init)
                     let file = obd.backupFile(parts[0], parts[1])
                     if obd.vin.count == 17, FileManager.default.fileExists(atPath: file.path) {
                         ShareLink("Trimite \(kind)", item: file)
                     }
                 }
+                Text("Doar citire, nu se scrie nimic în mașină. Fă backup înainte de orice codare.").font(.footnote).foregroundStyle(.secondary)
             }
-            .onAppear { if obd.backupProgress == nil { obd.backupMessage = "" } }
+            if let blocks = obd.codingBlocks[address], !blocks.isEmpty {
+                Section("Blocuri citite: \(blocks.count)") {
+                    ForEach(blocks, id: \.self) { Text($0).font(.caption2.monospaced()).textSelection(.enabled) }
+                }
+            }
         }
+        .navigationTitle(ecu(address).title)
+    }
+}
+
+private struct CodingGuide: View {
+    @State private var query = ""
+
+    var body: some View {
+        let modules = codings.map(\.module).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+        let found = codings.filter { ($0.module + $0.title + $0.steps).localizedStandardContains(query) }
+        List {
+            if query.isEmpty {
+                ForEach(modules, id: \.self) { module in
+                    NavigationLink {
+                        List { CodingRows(items: codings.filter { $0.module == module }) }
+                            .navigationTitle(module.components(separatedBy: " (")[0])
+                    } label: {
+                        LabeledContent(module, value: "\(codings.filter { $0.module == module }.count)")
+                    }
+                }
+            } else {
+                ForEach(modules, id: \.self) { module in
+                    let items = found.filter { $0.module == module }
+                    if !items.isEmpty { Section(module) { CodingRows(items: items) } }
+                }
+            }
+            Text("Listă orientativă, neverificată. Fă backup înainte de orice codare.").font(.footnote).foregroundStyle(.secondary)
+        }
+        .searchable(text: $query)
+        .navigationTitle("Ghid codări")
     }
 }
 
@@ -1077,7 +1119,7 @@ struct LogView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                Text(obd.log).font(.caption2.monospaced())
+                Text(String(obd.log.suffix(30000))).font(.caption2.monospaced())
                     .frame(maxWidth: .infinity, alignment: .leading).padding()
             }
             .navigationTitle("Jurnal")

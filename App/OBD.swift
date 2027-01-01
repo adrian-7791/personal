@@ -22,6 +22,8 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
     @Published var backupProgress: Double?
     @Published var backupMessage = ""
     var backupCancel = false
+    @Published var backupModule = ""
+    @Published var codingBlocks: [String: [String]] = [:]
     @Published var clearResult = ""
     @Published var pumpLeft = 0          // secunde rămase cât merge pompa
     @Published var batteryAh: Int?
@@ -208,7 +210,7 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
     private let stamp: DateFormatter = {
         let f = DateFormatter(); f.dateFormat = "dd.MM.yyyy HH:mm:ss"; return f
     }()
-    private func note(_ text: String) { log = String((log + stamp.string(from: Date()) + "  " + text + "\n").suffix(30000)) }
+    private func note(_ text: String) { log = String((log + stamp.string(from: Date()) + "  " + text + "\n").suffix(300000)) }
 
     private func finish(_ text: String) {
         let waiting = pending
@@ -743,10 +745,10 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
 
     // citire codare (22 3000...3FFF + F101) și backup; nu scrie nimic în mașină
     // "original" nu se mai suprascrie, "ultimul" se suprascrie la fiecare citire completă
-    @MainActor func backupCoding(_ a: String) async {
-        guard link == .on else { backupMessage = "Conectează-te mai întâi"; return }
+    @MainActor func backupCoding(_ a: String, name: String) async {
         guard backupProgress == nil else { return }
-        guard vin.count == 17 else { backupMessage = "VIN necitit, backup anulat"; return }
+        backupModule = a; codingBlocks[a] = nil
+        guard link == .on else { backupMessage = "Conectează-te mai întâi"; return }
         backupProgress = 0; backupMessage = ""; backupCancel = false
         await lock()
         UIApplication.shared.isIdleTimerDisabled = true   // ecranul rămâne aprins
@@ -754,6 +756,8 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
             locked = false; backupProgress = nil
             UIApplication.shared.isIdleTimerDisabled = false
         }
+        if vin.count != 17 { await readVIN() }
+        guard vin.count == 17 else { backupMessage = "VIN necitit, backup anulat"; return }
         let volts = Double((await send("ATRV")).filter { "0123456789.".contains($0) }) ?? 0
         guard volts >= 12.0 else { backupMessage = "Tensiune \(volts) V: pune redresorul. Minim 12.0 V."; return }
 
@@ -775,7 +779,9 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
             return nil
         }
 
+        note("===== CODARE \(name) (\(a)) - START =====")
         let identity = await read("F101") ?? ""
+        if !identity.isEmpty { note("\(name) (\(a)) F101=\(identity)") }
         if identity.isEmpty { failed = "F101 necitit" }
         for did in 0x3000...0x3FFF where failed.isEmpty {
             if backupCancel || link != .on { failed = "oprit"; break }
@@ -785,14 +791,17 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
                 // fiecare bloc se citește de două ori
                 guard await read(id) == first else { failed = "\(id) diferă la recitire"; break }
                 lines.append(id + "=" + first)
+                note("\(name) (\(a)) \(id)=\(first)")
             }
             backupProgress = Double(did - 0x3000) / 4096
         }
         if failed.isEmpty, await read("F101") != identity { failed = "F101 s-a schimbat" }
         for c in ["ATFCSM0", "ATCEA", "ATAR", "ATSH7DF"] { await send(c) }
 
-        if !failed.isEmpty || lines.isEmpty {
-            note("backup \(a) incomplet: \(failed)")
+        if failed.isEmpty && lines.isEmpty { failed = "niciun bloc de codare găsit" }
+        codingBlocks[a] = lines
+        note("===== CODARE \(name) (\(a)) - SFÂRȘIT: \(lines.count) blocuri\(failed.isEmpty ? "" : ", incomplet: " + failed) =====")
+        if !failed.isEmpty {
             backupMessage = "Backup incomplet, nu s-a salvat nimic (\(failed))"
             return
         }
