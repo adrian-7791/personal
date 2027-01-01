@@ -1,3 +1,4 @@
+import CryptoKit
 import UIKit
 import Foundation
 import CoreBluetooth
@@ -18,6 +19,9 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
     @Published var faulty: [String] = []
     @Published var vin = ""
     @Published var log = ""
+    @Published var backupProgress: Double?
+    @Published var backupMessage = ""
+    var backupCancel = false
     @Published var clearResult = ""
     @Published var pumpLeft = 0          // secunde rămase cât merge pompa
     @Published var batteryAh: Int?
@@ -736,6 +740,89 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
         progress = nil
         locked = false
     }
+
+    // citire codare (22 3000...3FFF + F101) și backup; nu scrie nimic în mașină
+    // "original" nu se mai suprascrie, "ultimul" se suprascrie la fiecare citire completă
+    @MainActor func backupCoding(_ a: String) async {
+        guard link == .on else { backupMessage = "Conectează-te mai întâi"; return }
+        guard backupProgress == nil else { return }
+        guard vin.count == 17 else { backupMessage = "VIN necitit, backup anulat"; return }
+        backupProgress = 0; backupMessage = ""; backupCancel = false
+        await lock()
+        UIApplication.shared.isIdleTimerDisabled = true   // ecranul rămâne aprins
+        defer {
+            locked = false; backupProgress = nil
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
+        let volts = Double((await send("ATRV")).filter { "0123456789.".contains($0) }) ?? 0
+        guard volts >= 12.0 else { backupMessage = "Tensiune \(volts) V: pune redresorul. Minim 12.0 V."; return }
+
+        // FA (împachetat, brut) din gateway; lipsa lui nu oprește backup-ul codării
+        let fa = assemble(await long("10", "223F06"), "10").flatMap { $0.hasPrefix("623F06") ? $0 : nil }
+
+        await mode(bmw: false)
+        for c in ["ATSH6F1", "ATCEA\(a)", "ATCRA6\(a)", "ATFCSH6F1", "ATFCSD\(a)300000", "ATFCSM1"] { await send(c) }
+        var failed = ""
+        var lines: [String] = []
+
+        // nil = fără răspuns valid; "" = blocul nu există
+        func read(_ id: String) async -> String? {
+            for _ in 0..<3 {
+                let data = assemble(await send("22" + id, wait: 8), a)
+                if let data, data.hasPrefix("62" + id) { return String(data.dropFirst(6)) }
+                if data == "7F2231" { return "" }
+            }
+            return nil
+        }
+
+        let identity = await read("F101") ?? ""
+        if identity.isEmpty { failed = "F101 necitit" }
+        for did in 0x3000...0x3FFF where failed.isEmpty {
+            if backupCancel || link != .on { failed = "oprit"; break }
+            let id = String(format: "%04X", did)
+            guard let first = await read(id) else { failed = "\(id) fără răspuns"; break }
+            if !first.isEmpty {
+                // fiecare bloc se citește de două ori
+                guard await read(id) == first else { failed = "\(id) diferă la recitire"; break }
+                lines.append(id + "=" + first)
+            }
+            backupProgress = Double(did - 0x3000) / 4096
+        }
+        if failed.isEmpty, await read("F101") != identity { failed = "F101 s-a schimbat" }
+        for c in ["ATFCSM0", "ATCEA", "ATAR", "ATSH7DF"] { await send(c) }
+
+        if !failed.isEmpty || lines.isEmpty {
+            note("backup \(a) incomplet: \(failed)")
+            backupMessage = "Backup incomplet, nu s-a salvat nimic (\(failed))"
+            return
+        }
+        do {
+            try FileManager.default.createDirectory(at: backupFolder(), withIntermediateDirectories: true)
+            try save((["VIN=" + vin, "ECU=" + a, "F101=" + identity] + lines).joined(separator: "\n"), a)
+            if let fa { try save("VIN=\(vin)\n\(fa)", "FA") }
+            backupMessage = "Salvat și verificat: \(lines.count) blocuri" + (fa == nil ? ". FA necitit!" : ", plus FA")
+        } catch { backupMessage = "Eroare la salvare: \(error.localizedDescription)" }
+    }
+
+    private func save(_ text: String, _ name: String) throws {
+        let data = Data(text.utf8)
+        let hash = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        var files = [backupFile(name, "ultimul")]
+        let first = backupFile(name, "original")
+        if !FileManager.default.fileExists(atPath: first.path) { files.append(first) }
+        for file in files {
+            try data.write(to: file, options: .atomic)
+            try Data(hash.utf8).write(to: file.appendingPathExtension("sha256"), options: .atomic)
+            // recitim de pe disc ca să fim siguri că s-a salvat întreg
+            guard try Data(contentsOf: file) == data else { throw CocoaError(.fileWriteUnknown) }
+        }
+    }
+
+    private func backupFolder() -> URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Backup/" + vin)
+    }
+
+    func backupFile(_ a: String, _ kind: String) -> URL { backupFolder().appendingPathComponent("\(a)-\(kind).txt") }
 
     // cerere cu răspuns lung (mai multe cadre)
     @MainActor private func long(_ a: String, _ payload: String) async -> String {
