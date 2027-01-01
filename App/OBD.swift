@@ -745,7 +745,7 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
 
     // citire codare (22 3000...3FFF + F101) și backup; nu scrie nimic în mașină
     // "original" nu se mai suprascrie, "ultimul" se suprascrie la fiecare citire completă
-    @MainActor func backupCoding(_ a: String, name: String) async {
+    @MainActor func backupCoding(_ a: String, name: String, full: Bool = false) async {
         guard backupProgress == nil else { return }
         backupModule = a; codingBlocks[a] = nil
         guard link == .on else { backupMessage = "Conectează-te mai întâi"; return }
@@ -770,8 +770,12 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
         var lines: [String] = []
 
         // nil = fără răspuns valid; "" = blocul nu există
+        var timeout = ""
         func read(_ id: String) async -> String? {
-            for _ in 0..<3 {
+            for attempt in 0..<3 {
+                // așteptare scurtă; la reîncercare, cea normală
+                let st = attempt == 0 ? "ATST20" : "ATST64"
+                if st != timeout { await send(st); timeout = st }
                 let data = assemble(await send("22" + id, wait: 8), a)
                 if let data, data.hasPrefix("62" + id) { return String(data.dropFirst(6)) }
                 if data == "7F2231" { return "" }
@@ -783,20 +787,27 @@ final class OBD: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriphe
         let identity = await read("F101") ?? ""
         if !identity.isEmpty { note("\(name) (\(a)) F101=\(identity)") }
         if identity.isEmpty { failed = "F101 necitit" }
-        for did in 0x3000...0x3FFF where failed.isEmpty {
+        // recitire rapidă: doar blocurile din ultima salvare, dacă modulul e același (F101)
+        let saved = (try? String(contentsOf: backupFile(a, "ultimul"), encoding: .utf8))?
+            .split(separator: "\n").map(String.init) ?? []
+        let known = !full && saved.contains("F101=" + identity)
+            ? saved.compactMap { Int($0.prefix { $0 != "=" }, radix: 16) }.filter { (0x3000...0x3FFF).contains($0) } : []
+        let dids = known.isEmpty ? Array(0x3000...0x3FFF) : known
+        for (index, did) in dids.enumerated() where failed.isEmpty {
             if backupCancel || link != .on { failed = "oprit"; break }
             let id = String(format: "%04X", did)
             guard let first = await read(id) else { failed = "\(id) fără răspuns"; break }
+            if first.isEmpty && !known.isEmpty { failed = "\(id) lipsește, fă scanarea completă"; break }
             if !first.isEmpty {
                 // fiecare bloc se citește de două ori
                 guard await read(id) == first else { failed = "\(id) diferă la recitire"; break }
                 lines.append(id + "=" + first)
                 note("\(name) (\(a)) \(id)=\(first)")
             }
-            backupProgress = Double(did - 0x3000) / 4096
+            backupProgress = Double(index) / Double(dids.count)
         }
         if failed.isEmpty, await read("F101") != identity { failed = "F101 s-a schimbat" }
-        for c in ["ATFCSM0", "ATCEA", "ATAR", "ATSH7DF"] { await send(c) }
+        for c in ["ATST64", "ATFCSM0", "ATCEA", "ATAR", "ATSH7DF"] { await send(c) }
 
         if failed.isEmpty && lines.isEmpty { failed = "niciun bloc de codare găsit" }
         codingBlocks[a] = lines

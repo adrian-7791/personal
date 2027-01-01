@@ -151,6 +151,8 @@ private struct CodingModule: View {
                 } else {
                     Button("Citește codarea") { Task { await obd.backupCoding(address, name: ecu(address).title) } }
                         .disabled(obd.progress != nil)
+                    Button("Scanare completă (lentă)") { Task { await obd.backupCoding(address, name: ecu(address).title, full: true) } }
+                        .disabled(obd.progress != nil)
                 }
                 if obd.backupModule == address && !obd.backupMessage.isEmpty { Text(obd.backupMessage).font(.footnote) }
                 ForEach([address + " original", address + " ultimul", "FA original", "FA ultimul"], id: \.self) { kind in
