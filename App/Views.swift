@@ -22,11 +22,9 @@ struct Tabs: View {
             Home(obd: obd).tabItem { Image(uiImage: carIcon).accessibilityLabel("Mașina") }.tag(0)
             Modules(obd: obd).tabItem { Image(systemName: "cpu").accessibilityLabel("ECU") }.tag(1)
             Service(obd: obd).tabItem { Image(systemName: "wrench.and.screwdriver").accessibilityLabel("Service") }.tag(2)
-            Coding(obd: obd).tabItem { Image(systemName: "slider.horizontal.3").accessibilityLabel("Codări") }.tag(3)
-            LogView(obd: obd).tabItem { Image(systemName: "doc.text").accessibilityLabel("Jurnal") }.tag(4)
+            LogView(obd: obd).tabItem { Image(systemName: "doc.text").accessibilityLabel("Jurnal") }.tag(3)
         }
-        .overlay(alignment: .topTrailing) { VoltBadge(obd: obd) }
-
+        
     }
 }
 
