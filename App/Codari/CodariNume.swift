@@ -3,6 +3,7 @@ import Foundation
 struct CodingItem: Identifiable {
     let id: Int
     let block, name, value: String
+    var options: [String] = []
 }
 
 // nume și valori din KOMBI.csv; doar afișare
@@ -24,7 +25,9 @@ func codingItems(_ lines: [String], _ file: String) -> [CodingItem] {
         var hex = d[s...e].map { String(format: "%02X", $0) }.joined()
         if mask != 0 && s == e { hex = String(format: "%02X", (Int(d[s]) & mask) >> mask.trailingZeroBitCount) }
         let meaning = c[5].split(separator: "|").first { $0.hasPrefix(hex + "=") }?.dropFirst(hex.count + 1)
-        items.append(CodingItem(id: i, block: c[0], name: c[4], value: meaning.map(String.init) ?? hex))
+        items.append(CodingItem(id: i, block: c[0], name: c[4], value: meaning.map(String.init) ?? hex,
+            options: c[5].split(separator: "|").compactMap { $0.split(separator: "=", maxSplits: 1).dropFirst().first.map(String.init) }
+                .reduce(into: []) { if !$0.contains($1) { $0.append($1) } }))
     }
     return items
 }

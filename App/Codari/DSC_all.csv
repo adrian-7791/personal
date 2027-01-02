@@ -1,0 +1,339 @@
+3000;0;5;255;UNBELEGT;000000000000=initwert
+3000;6;7;255;C_Cp_Vorderachse (?);091A=2330|0992=2450|09CE=2510|0A78=2680|0AD2=2770|0B5E=2910|0B86=2950|0B90=2960|0CC6=3270
+3000;8;9;255;C_Cp_Hinterachse (?);04D8=1240|0500=1280|0546=1350|0578=1400|058C=1420|05E6=1510|069A=1690
+3000;10;10;255;UNBELEGT;00=initwert
+3000;11;11;15;UNBELEGT;00=initwert
+3000;11;11;16;C_Sportlenkung_verbaut_I (?);00=nicht_verbaut|01=verbaut
+3000;11;11;224;UNBELEGT;00=initwert
+3000;12;12;15;UNBELEGT;00=initwert
+3000;12;12;16;C_Anhaengermodul_verbaut_I (?);00=nicht_verbaut|01=verbaut
+3000;12;12;32;C_Bremsenkuehlluftschacht_verbaut_I (?);00=init
+3000;12;12;192;C_Hybridschnittstelle_verbaut_I (?);00=kein_Hybrid|01=HEV|02=PHEV
+3000;13;13;255;UNBELEGT;00=initwert
+3000;14;14;255;C_Variante_Motor_e (?);00=N13B16 U0|01=N13B16M0|02=N20B20UL|03=N20B20OL|04=N21B20|05=undefined|06=N47D20TOP|07=N51B30ML|09=N55B30ML|0B=N57D30TOP|0C=N47D20UL
+3000;15;15;255;C_Variante_Getriebe_e (?);00=Handschalter|01=Automatik|FF=undefined
+3000;16;16;255;C_Variante_Fahrzeug_e (?);00=F20|01=Einspurmodell|02=F21|03=F22|04=F23|05=F30|06=F31|07=F32|08=F33|09=F35|0A=F34|0B=F36|0C=F20_4WD|0D=F21_4WD|0E=F22_4WD|0F=F23_4WD|10=F30_4WD|11=F31_4WD|12=F32_4WD|13=F33_4WD|14=F34_4WD|15=F36_4WD|16=F20_M|17=F20_M_4WD|18=F21_M|19=F21_M_4WD|1A=F22_M|1B=F22_M_4WD|1C=F23_M|1D=F23_M_4WD|1E=F35_4WD|1F=F30_LCI|20=F30_4WD_LCI|21=F31_LCI|22=F31_4WD_LCI|23=F30_LCI_HYB|24=F20_LCI|25=F21_LCI|26=F20_M_Heck_LCI|27=F20_M_4WD_LCI|28=F21_M_Heck_LCI|29=F21_M_4WD_LCI|FF=undefined
+3000;17;17;255;UNBELEGT;00=initwert
+3000;18;18;15;C_Variante_Bremssattel_vorne_e (?);00=IPS_54|01=IPS_57|02=P4.40_bzw_SA104|03=FN_57
+3000;18;18;240;C_Variante_Bremsscheibe_vorne_e (?);00=initwert
+3000;19;19;15;C_Variante_Bremssattel_hinten_e (?);00=IPS_40|01=IPS_42|02=P2.44|03=P_2.40|04=FN_42
+3000;19;19;240;UNBELEGT;00=initwert
+3000;20;20;255;C_Variante_Antrieb_e (?);00=Heck|01=Allrad
+3000;21;22;255;UNBELEGT;0000=initwert
+3000;23;23;3;UNBELEGT;00=initwert
+3000;23;23;4;C_Variante_Lenkseite_e (?);00=aktiv|01=nicht_aktiv
+3000;23;23;24;UNBELEGT;00=initwert
+3000;23;23;224;C_Variante_Tandemhauptbremszylinder_e (?);01=23,81|02=25,40|03=26,99
+3000;24;24;3;C_Variante_Raddrehzahlfuehler_VL_e (?);00=Ohne_Drehrichtungserkennung|01=Mit_Drehrichtungserkennung_INVERS|02=Mit_Drehrichtungserkennung_STD|03=undefined
+3000;24;24;12;C_Variante_Raddrehzahlfuehler_VR_e (?);00=Ohne_Drehrichtungserkennung|01=Mit_Drehrichtungserkennung_INVERS|02=Mit_Drehrichtungserkennung_STD|03=undefined
+3000;24;24;48;C_Variante_Raddrehzahlfuehler_HL_e (?);00=Ohne_Drehrichtungserkennung|01=Mit_Drehrichtungserkennung_INVERS|02=Mit_Drehrichtungserkennung_STD|03=undefined
+3000;24;24;192;C_Variante_Raddrehzahlfuehler_HR_e (?);00=Ohne_Drehrichtungserkennung|01=Mit_Drehrichtungserkennung_INVERS|02=Mit_Drehrichtungserkennung_STD|03=undefined
+3000;25;25;3;UNBELEGT;00=initwert
+3000;25;25;4;C_Funktion_DynamicBrakeControl_aktiv_I (?);01=initwert
+3000;25;25;8;C_Funktion_CorneringBrakeControl_aktiv_I (?);01=initwert
+3000;25;25;16;C_Funktion_Anhaengerschlingerlogik_aktiv_I (?);00=0|01=1
+3000;25;25;32;C_Funktion_Fahrleistungsregelung_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;25;25;64;C_Funktion_Bremsbereitschaft_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;25;25;128;C_Funktion_Trockenbremsen_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;26;26;1;C_Funktion_Fadingkompensation_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;26;26;2;UNBELEGT;00=initwert
+3000;26;26;4;C_Funktion_Anfahrassistent_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;26;26;8;C_Funktion_MSA_2_2_aktiv_l (?);00=nicht_aktiv|01=Aktiv
+3000;26;26;16;C_Funktion_LaunchControl_l (?);00=nicht_aktiv|01=aktiv
+3000;26;26;32;UNBELEGT;00=initwert|01=aktiv
+3000;26;26;64;C_Funktion_CCC_VTG_HEULEN_SCHWELLE_l (?);00=untere_Schwelle|01=obere_Schwelle
+3000;26;26;128;C_Funktion_CCC_VTG_Heulen_l (?);00=nicht_aktiv|01=aktiv
+3000;27;27;1;C_Funktion_PostCrash_aktiv_1 (?);00=nicht_aktiv|01=aktiv
+3000;27;27;2;C_Funktion_ECBA_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;27;27;252;UNBELEGT;00=initwert
+3000;28;28;15;UNBELEGT;00=initwert
+3000;28;28;48;C_Funktion_LaengsMomentVerteilung_aktiv_e (?);00=nicht_aktiv|01=aktiv|02=aktiv_Notlauf
+3000;28;28;192;C_Funktion_NotAFU_aktiv_l (?);00=nicht_aktiv|01=aktiv_typ_1|02=aktiv_typ_2
+3000;29;29;1;C_Funktion_AccStopAndGo_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;29;29;2;C_Funktion_Differenzialsperre_aktiv_l (?);00=nicht_aktiv|01=aktiv
+3000;29;29;12;UNBELEGT;00=initwert
+3000;29;29;16;C_Funktion_FDB_GMV_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;29;29;32;UNBELEGT;00=initwert
+3000;29;29;192;C_Funktion_Bremsbelagverschleissmodell_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;30;30;1;C_Funktion_EntbremsteVorderchase_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;30;30;2;C_Funktion_FLM_BMW_aktiv_l (?);00=nicht_aktiv|01=aktiv
+3000;30;30;4;C_Funktion_AktiveGefahrenbremsung_aktiv_l (?);00=nicht_aktiv|01=aktiv
+3000;30;30;8;C_Funktion_PBA_DBC_Parametrierung_aktiv_l (?);00=nicht_aktiv|01=aktiv
+3000;30;30;16;C_Funktion_PBA_DBC_Sollbeschleunigung_aktiv_l (?);00=nicht_aktiv|01=aktiv
+3000;30;30;32;C_Schlupfsignal_EA_FuSi_c (?);00=inaktiv|01=aktiv
+3000;30;30;64;C_Funktion_SensitiveESP_aktiv_I (?);00=nicht_aktiv|01=aktiv
+3000;30;30;128;C_PreMSR_aktiv_I (?);00=0|01=1
+3000;31;31;3;C_Funktion_RPA_e (?);00=nicht_aktiv|01=aktiv
+3000;31;31;4;C_Funktion_IBrake_1 (?);00=nicht_aktiv|01=aktiv
+3000;31;31;8;C_Bremsbereitschaft_Plus_l (?);00=nicht_aktiv|01=aktiv
+3000;31;31;16;C_Adaptives_Einspurmodell_ChAd_l (?);00=nicht_aktiv|01=aktiv
+3000;31;31;32;C_Funktion_AKR_aktiv_l (?);00=nicht_aktiv|01=aktiv
+3000;31;31;64;C_Funktion_RDCi_l (?);00=nicht_aktiv|01=aktiv
+3000;31;31;128;C_Funktion_KorridorCBS_l (?);00=nicht_aktiv|01=aktiv
+3001;0;0;255;C_Fahrzeugmasse_c (?);00=initwert
+3001;1;2;255;UNBELEGT;0000=initwert
+3001;3;3;255;C_Spurweite_c (?);00=initwert
+3001;4;4;255;C_Abstand_VA_Schwerpunkt_c (?);00=initwert
+3001;5;5;255;C_Abstand_HA_Schwerpunkt_c (?);00=initwert
+3001;6;9;255;UNBELEGT;00000000=initwert
+3001;10;11;255;C_Schraeglaufsteifigkeit_VA_C (?);0000=initwert
+3001;12;13;255;C_Schraeglaufsteifigkeit_HA_C (?);0000=initwert
+3001;14;14;255;C_Traegheitsmoment_c (?);00=initwert
+3001;15;15;255;UNBELEGT;00=initwert
+3002;0;0;7;C_RPA_System_Modus (?);00=initwert
+3002;0;0;248;UNBELEGT;00=initwert
+3002;1;1;255;C_RPA_Schwellen_Anpassung_DDS (?);00=initwert
+3002;2;2;15;C_RPA_Parametersatz_DDS (?);00=initwert
+3002;2;2;240;UNBELEGT;00=initwert
+3002;3;3;255;C_RPA_Schwellen_Anpassung_DDSplus (?);00=initwert
+3002;4;4;15;C_RPA_Parametersatz_DDSplus (?);00=initwert
+3002;4;4;240;UNBELEGT;00=initwert
+3002;5;5;255;C_RPA_Extra (?);00=nicht_aktiv|01=aktiv
+3003;0;0;1;C_Debugflag_0 (?);00=nicht_aktiv|01=aktiv
+3003;0;0;2;C_Debugflag_1 (?);00=nicht_aktiv|01=aktiv
+3003;0;0;12;C_Debug_DSC_Degradierung_e (?);00=initwert|02=ABS_RFE
+3003;0;0;240;UNBELEGT;00=initwert
+3003;1;7;255;UNBELEGT;00000000000000=initwert
+3004;0;0;255;C_GMR_Uebersteuer_0_c (?);00=0|08=8|0D=13|1A=26|1F=31|26=38|2E=46|E0=224|E6=230|F6=246
+3004;1;1;255;C_GMR_Uebersteuer_1_2_c (?);00=0|06=6|0D=13|40=64|C0=192|C4=196|C6=198|E0=224|E6=230|ED=237|F0=240|F3=243|F6=246|FA=250
+3004;2;2;255;C_GMR_Untersteuer_0_c (?);A6=166
+3004;3;3;255;C_GMR_Untersteuer_1_2_c (?);80=128
+3004;4;4;255;C_GMR_Untersteuerschwelle_c (?);B0=176|B6=182|C0=192|CA=202|CD=205|D2=210|D3=211|DC=220|E0=224
+3004;5;5;15;C_CBC_Gierrate_c (?);00=0|01=3.125|02=6.25|03=9.375|04=12.5|05=15.625|06=18.75|07=21.875|08=-25|09=-21.875|0A=-18.75|0B=-15.625|0C=-12.5|0D=-9.375|0E=-6.26|0F=-3.125
+3004;5;5;240;C_CBC_Schlupf_c (?);00=0|01=3.125|02=6.25|03=9.375|04=12.5|05=15.625|06=18.75|07=21.875|08=-25|09=-21.875|0A=-18.75|0B=-15.625|0C=-12.5|0D=-9.375|0E=-6.26|0F=-3.125
+3004;6;6;3;C_BTM_Korrektur_c (?);00=initwert
+3004;6;6;12;C_BTM_Korrektur_2_c (?);00=initwert
+3004;6;6;240;UNBELEGT;00=initwert
+3004;7;7;15;C_BBV_Korrekturfaktor_VA_c (?);00=0|01=1|02=2|07=7|08=8|09=9|0A=10|0B=11|0C=12|0D=13|0E=14|0F=15
+3004;7;7;240;C_BBV_Korrekturfaktor_HA_c (?);00=0|08=8|09=9|0A=10|0B=11|0C=12|0D=13|0E=14
+3004;8;8;255;C_DBC_Mindestdruckaufbaugradient_c (?);
+3004;9;9;255;C_DBC_Mindestausloesedruck_c (?);
+3004;10;10;255;C_HSA_Momentenbilanzierung_vorwaerts_c (?);78=120|7D=125|8C=140|96=150|AA=170|BE=190
+3004;11;11;255;C_HSA_Momentenbilanzierung_rueckwaerts_c (?);78=120|7D=125|82=130|8C=140|96=150
+3004;12;12;1;C_Aktivierungsstrategie_Anfahrassistent_l (?);
+3004;12;12;14;UNBELEGT;00=initwert
+3004;12;12;240;C_CMD_1_c (?);00=0|01=1|02=2|03=3|04=4|05=5|06=6|08=8
+3004;13;13;15;C_qEBV_DPSIP_Thr_Faktor_c (?);00=0|01=3.125|02=6.25|03=9.375|04=12.5|05=15.625|06=18.75|07=21.875|08=-25|09=-21.875|0A=-18.75|0B=-15.625|0C=-12.5|0D=-9.375|0E=-6.26|0F=-3.125
+3004;13;13;240;C_CMD_2_c (?);00=0|01=1|02=2|03=3|04=4|05=5|0A=10|0B=11|0C=12|0D=13|0E=14
+3004;14;14;15;C_AMR_1_c (?);02=2|03=3|04=4|05=5|06=6|07=7|0C=12|0D=13
+3004;14;14;240;C_AMR_2_c (?);01=1|02=2|03=3|04=4|05=5
+3004;15;15;15;C_AMR_3_c (?);00=0|03=3|04=4|06=6
+3004;15;15;240;C_DBC_Verstaerkungsfaktor_c (?);00=initwert
+3004;16;16;255;C_Druckmodell_Korrektur_c (?);00=initwert
+3004;17;17;255;C_TCS3_c (?);00=0|01=1|02=2|03=3|04=4|05=5|06=6|07=7|09=9|0A=10|0B=11
+3004;18;18;7;C_Pre_MSR_Offset_c (?);04=4|05=5|06=6|07=7
+3004;18;18;56;C_Lampe_ASC_c (?);01=1|02=2|03=3|04=4|05=5
+3004;18;18;192;UNBELEGT;00=initwert
+3004;19;19;15;C_CMD_3_c (?);00=Default_Alle_Anderen|01=1|02=2|03=3|04=4|08=8|0C=12
+3004;19;19;240;C_Fahrleistungsregelung_Offset_c (?);00=initwert
+3004;20;21;255;C_CCC_req_trq_max_c (?);0202=514|0514=1300
+3004;22;22;255;C_CCC_pre_pedal_pos_trq_fac_c (?);40=64|64=100|6A=106
+3004;23;23;255;C_CCC_stress_clutch_prot_th (?);32=50
+3004;24;24;3;C_Trockenbremsen_Wegstrecke_C (?);00=default|01=500m verk.|02=1000m verk.
+3004;24;24;28;C_Trockenbremsen_Druckhoehe_C (?);00=Reduzierung um 0.4 bar|01=Reduzierung um 0.2 bar|02=default|03=Erhoehung um 0.2 bar|04=Erhoehung um 0.4 bar|05=Erhoehung um 0.6 bar|06=Erhoehung um 0.8 bar|07=Erhoehung um 1.0 bar
+3004;24;24;96;C_Ccc_pre_ctrl_oversteer_dtc_wgt_norm (?);00=0|02=2|03=3
+3004;24;24;128;UNBELEGT;00=initwert
+3004;25;25;15;C_qEBV_Aq_Thr_Faktor_c (?);00=0|01=3.125|02=6.25|03=9.375|04=12.5|05=15.625|06=18.75|07=21.875|08=-25|09=-21.875|0A=-18.75|0B=-15.625|0C=-12.5|0D=-9.375|0E=-6.26|0F=-3.125
+3004;25;25;240;C_qEBV_PressDiff_Faktor_c (?);00=0|01=3.125|02=6.25|03=9.375|04=12.5|05=15.625|06=18.75|07=21.875|08=-25|09=-21.875|0A=-18.75|0B=-15.625|0C=-12.5|0D=-9.375|0E=-6.26|0F=-3.125
+3004;26;26;15;C_EBV_Al_Thr_Faktor_c (?);00=0.4|01=0.43|02=0.47|03=0.50|04=0.53|05=0.57|06=0.60|07=0.63|08=0.67|09=0.70|0A=0.73|0B=0.77|0C=0.80|0D=0.83|0E=0.87|0F=0.90
+3004;26;26;240;C_CMD_4_c (?);00=Default_Alle_Anderen|03=3|04=4|05=5|06=6|07=7|0D=13|0F=15
+3004;27;27;255;C_HSA_Loesebereichschwelle_c (?);
+3004;28;28;15;C_LCL_Faktor_e (?);00=0|01=1|02=2
+3004;28;28;240;UNBELEGT;00=initwert
+3004;29;29;255;C_D_StangleOffset (?);00=0|28=40|FE=254|FF=255
+3004;30;30;15;C_Mue_Split_QIR_Pause_Offset_c (?);00=0|01=3.125|02=6.25|03=9.375|04=12.5|05=15.625|06=18.75|07=21.875|08=25|09=28.125|0A=31.25|0B=34.375|0C=37.5|0D=40.625|0E=43.75|0F=46.875
+3004;30;30;240;UNBELEGT;00=initwert
+3004;31;31;255;C_ARP_Pred_ay_Schwelle_offset_c (?);00=initwert
+3004;32;32;255;C_ARP_Soft_Ramp_Schwelle_c (?);00=initwert
+3004;33;33;3;C_Ccc_pre_ctrl_oversteer_dtc_wgt_off (?);00=0|01=1
+3004;33;33;60;C_Ccc_pre_control_understeer_fac (?);00=0|06=6|07=7|08=8|0A=10|0B=11|0D=13|0E=14|0F=15
+3004;33;33;192;C_Ccc_pre_ctrl_oversteer_velo_fac (?);00=0|01=1|02=2|03=3
+3004;34;34;31;C_Hybrid_Offset_c (?);0B=initwert
+3004;34;34;224;UNBELEGT;00=initwert
+3004;35;35;31;C_Hybrid_Druckueberlagerung_c (?);0B=initwert
+3004;35;35;224;UNBELEGT;00=initwert
+3004;36;36;31;C_Hybrid_Wegueberlagerung_C (?);0B=initwert
+3004;36;36;96;C_Ccc_pre_ctrl_oversteer_dtc_wgt_sport (?);00=0|01=1|02=2
+3004;36;36;128;UNBELEGT;00=initwert
+3004;37;37;255;C_CCC_stress_clutch_max_temp_c (?);40=64|64=100
+3004;38;38;255;C_CCC_passive_velo_c (?);71=113|B4=180
+3004;39;39;255;C_CCC_slip_kp_fac_c (?);64=100|6E=110
+3004;40;41;255;C_Corridor_Upper_Curve1 (?);0064=100
+3004;42;43;255;C_Corridor_Upper_Curve2 (?);03E8=1000|0578=1400
+3004;44;45;255;C_Corridor_Lower_Curve1 (?);0019=25
+3004;46;47;255;C_Corridor_Lower_Curve2 (?);0190=400|0258=600
+3004;48;57;255;UNBELEGT;00000000000000000000=initwert
+3006;0;0;3;C_FLM_kmSchwell_c (?);01=initwert
+3006;0;0;252;UNBELEGT;00=initwert
+3006;1;1;255;UNBELEGT;00=initwert
+3006;2;2;15;C_FLM_Lim_LBK00_c (?);05=initwert
+3006;2;2;240;#Spare_LBK00_c (?);00=initwert
+3006;3;3;255;C_FLM_Fak_S1_LBK00_c (?);67=initwert
+3006;4;4;255;C_FLM_Fak_S2_LBK00_c (?);83=initwert
+3006;5;5;255;C_FLM_Fak_S3_LBK00_c (?);95=initwert
+3006;6;6;15;C_FLM_Schw_B_LBK00_c (?);03=initwert
+3006;6;6;240;C_FLM_Schw_NB1_LBK00_c (?);07=initwert
+3006;7;7;15;C_FLM_Schw_NB2_LBK00_c (?);08=initwert
+3006;7;7;240;C_FLM_Schw_E_LBK00_c (?);03=initwert
+3006;8;8;15;C_FLM_Lim_LBK01_c (?);05=initwert
+3006;8;8;240;#Spare_LBK01_c (?);00=initwert
+3006;9;9;255;C_FLM_Fak_S1_LBK01_c (?);93=initwert
+3006;10;10;255;C_FLM_Fak_S2_LBK01_c (?);7F=initwert
+3006;11;11;255;C_FLM_Fak_S3_LBK01_c (?);34=initwert
+3006;12;12;15;C_FLM_Schw_B_LBK01_c (?);0B=initwert
+3006;12;12;240;C_FLM_Schw_NB1_LBK01_c (?);07=initwert
+3006;13;13;15;C_FLM_Schw_NB2_LBK01_c (?);07=initwert
+3006;13;13;240;C_FLM_Schw_E_LBK01_c (?);0B=initwert
+3006;14;14;15;C_FLM_Lim_LBK02_c (?);05=initwert
+3006;14;14;240;#Spare_LBK02_c (?);00=initwert
+3006;15;15;255;C_FLM_Fak_S1_LBK02_c (?);93=initwert
+3006;16;16;255;C_FLM_Fak_S2_LBK02_c (?);4D=initwert
+3006;17;17;255;C_FLM_Fak_S3_LBK02_c (?);7F=initwert
+3006;18;18;15;C_FLM_Schw_B_LBK02_c (?);0B=initwert
+3006;18;18;240;C_FLM_Schw_NB1_LBK02_c (?);07=initwert
+3006;19;19;15;C_FLM_Schw_NB2_LBK02_c (?);0B=initwert
+3006;19;19;240;C_FLM_Schw_E_LBK02_c (?);0B=initwert
+3006;20;20;15;C_FLM_Lim_LBK03_c (?);06=initwert|0C=initwert
+3006;20;20;240;#Spare_LBK03_c (?);00=initwert
+3006;21;21;255;C_FLM_Fak_S1_LBK03_c (?);66=initwert
+3006;22;22;255;C_FLM_Fak_S2_LBK03_c (?);7F=initwert
+3006;23;23;255;C_FLM_Fak_S3_LBK03_c (?);7F=initwert
+3006;24;24;15;C_FLM_Schw_B_LBK03_c (?);0B=initwert
+3006;24;24;240;C_FLM_Schw_NB1_LBK03_c (?);0B=initwert
+3006;25;25;15;C_FLM_Schw_NB2_LBK03_c (?);07=initwert
+3006;25;25;240;C_FLM_Schw_E_LBK03_c (?);05=initwert
+3006;26;26;15;C_FLM_Lim_LBK0r4_c (?);06=initwert|0C=initwert
+3006;26;26;240;#Spare_LBK04_c (?);00=initwert
+3006;27;27;255;C_FLM_Fak_S1_LBK04_c (?);63=initwert
+3006;28;28;255;C_FLM_Fak_S2_LBK04_c (?);7F=initwert
+3006;29;29;255;C_FLM_Fak_S3_LBK04_c (?);7F=initwert
+3006;30;30;15;C_FLM_Schw_B_LBK04_c (?);0B=initwert
+3006;30;30;240;C_FLM_Schw_NB1_LBK04_c (?);0B=initwert
+3006;31;31;15;C_FLM_Schw_NB2_LBK04_c (?);07=initwert
+3006;31;31;240;C_FLM_Schw_E_LBK04_c (?);05=initwert
+3006;32;32;15;C_FLM_Lim_LBK05_c (?);05=initwert
+3006;32;32;240;#Spare_LBK05_c (?);00=initwert
+3006;33;33;255;C_FLM_Fak_S1_LBK05_c (?);A0=initwert
+3006;34;34;255;C_FLM_Fak_S2_LBK05_c (?);93=initwert
+3006;35;35;255;C_FLM_Fak_S3_LBK05_c (?);00=initwert
+3006;36;36;15;C_FLM_Schw_B_LBK05_c (?);0B=initwert
+3006;36;36;240;C_FLM_Schw_NB1_LBK05_c (?);08=initwert
+3006;37;37;15;C_FLM_Schw_NB2_LBK05_c (?);08=initwert
+3006;37;37;240;C_FLM_Schw_E_LBK05_c (?);0B=initwert
+3006;38;38;15;C_FLM_Lim_LBK06_c (?);0C=initwert
+3006;38;38;240;#Spare_LBK06_c (?);00=initwert
+3006;39;39;255;C_FLM_Fak_S1_LBK06_c (?);B0=initwert
+3006;40;40;255;C_FLM_Fak_S2_LBK06_c (?);7F=initwert
+3006;41;41;255;C_FLM_Fak_S3_LBK06_c (?);7F=initwert
+3006;42;42;15;C_FLM_Schw_B_LBK06_c (?);0A=initwert
+3006;42;42;240;C_FLM_Schw_NB1_LBK06_c (?);08=initwert
+3006;43;43;15;C_FLM_Schw_NB2_LBK06_c (?);07=initwert
+3006;43;43;240;C_FLM_Schw_E_LBK06_c (?);0A=initwert
+3006;44;44;15;C_FLM_Lim_LBK07_c (?);05=initwert
+3006;44;44;240;#Spare_LBK07_c (?);00=initwert
+3006;45;45;255;C_FLM_Fak_S1_LBK07_c (?);94=initwert
+3006;46;46;255;C_FLM_Fak_S2_LBK07_c (?);7F=initwert
+3006;47;47;255;C_FLM_Fak_S3_LBK07_c (?);7F=initwert
+3006;48;48;15;C_FLM_Schw_B_LBK07_c (?);03=initwert
+3006;48;48;240;C_FLM_Schw_NB1_LBK07_c (?);03=initwert
+3006;49;49;15;C_FLM_Schw_NB2_LBK07_c (?);07=initwert
+3006;49;49;240;C_FLM_Schw_E_LBK07_c (?);09=initwert
+3006;50;50;15;C_FLM_Lim_LBK08_c (?);05=initwert
+3006;50;50;240;#Spare_LBK08_c (?);00=initwert
+3006;51;51;255;C_FLM_Fak_S1_LBK08_c (?);B0=initwert
+3006;52;52;255;C_FLM_Fak_S2_LBK08_c (?);7F=initwert
+3006;53;53;255;C_FLM_Fak_S3_LBK08_c (?);95=initwert
+3006;54;54;15;C_FLM_Schw_B_LBK08_c (?);0B=initwert
+3006;54;54;240;C_FLM_Schw_NB1_LBK08_c (?);09=initwert
+3006;55;55;15;C_FLM_Schw_NB2_LBK08_c (?);07=initwert
+3006;55;55;240;C_FLM_Schw_E_LBK08_c (?);0B=initwert
+3006;56;56;15;C_FLM_Lim_LBK09_c (?);05=initwert
+3006;56;56;240;#Spare_LBK09_c (?);00=initwert
+3006;57;57;255;C_FLM_Fak_S1_LBK09_c (?);A8=initwert
+3006;58;58;255;C_FLM_Fak_S2_LBK09_c (?);93=initwert
+3006;59;59;255;C_FLM_Fak_S3_LBK09_c (?);00=initwert
+3006;60;60;15;C_FLM_Schw_B_LBK09_c (?);0B=initwert
+3006;60;60;240;C_FLM_Schw_NB1_LBK09_c (?);08=initwert
+3006;61;61;15;C_FLM_Schw_NB2_LBK09_c (?);08=initwert
+3006;61;61;240;C_FLM_Schw_E_LBK09_c (?);0B=initwert
+3006;62;62;15;C_FLM_Lim_LBK10_c (?);05=initwert
+3006;62;62;240;#Spare_LBK10_c (?);00=initwert
+3006;63;63;255;C_FLM_Fak_S1_LBK10_c (?);A1=initwert
+3006;64;64;255;C_FLM_Fak_S2_LBK10_c (?);7F=initwert
+3006;65;65;255;C_FLM_Fak_S3_LBK10_c (?);7F=initwert
+3006;66;66;15;C_FLM_Schw_B_LBK10_c (?);0B=initwert
+3006;66;66;240;C_FLM_Schw_NB1_LBK10_c (?);0B=initwert
+3006;67;67;15;C_FLM_Schw_NB2_LBK10_c (?);07=initwert
+3006;67;67;240;C_FLM_Schw_E_LBK10_c (?);05=initwert
+3006;68;68;15;C_FLM_Lim_LBK11_c (?);08=initwert
+3006;68;68;240;#Spare_LBK11_c (?);00=initwert
+3006;69;69;255;C_FLM_Fak_S1_LBK11_c (?);A0=initwert
+3006;70;70;255;C_FLM_Fak_S2_LBK11_c (?);7F=initwert
+3006;71;71;255;C_FLM_Fak_S3_LBK11_c (?);7F=initwert
+3006;72;72;15;C_FLM_Schw_B_LBK11_c (?);0C=initwert
+3006;72;72;240;C_FLM_Schw_NB1_LBK11_c (?);09=initwert
+3006;73;73;15;C_FLM_Schw_NB2_LBK11_c (?);0E=initwert
+3006;73;73;240;C_FLM_Schw_E_LBK11_c (?);0C=initwert
+3006;74;74;15;C_FLM_Lim_LBK12_c (?);05=initwert
+3006;74;74;240;#Spare_LBK12_c (?);00=initwert
+3006;75;75;255;C_FLM_Fak_S1_LBK12_c (?);79=initwert
+3006;76;76;255;C_FLM_Fak_S2_LBK12_c (?);8F=initwert
+3006;77;77;255;C_FLM_Fak_S3_LBK12_c (?);FE=initwert
+3006;78;78;15;C_FLM_Schw_B_LBK12_c (?);0B=initwert
+3006;78;78;240;C_FLM_Schw_NB1_LBK12_c (?);08=initwert
+3006;79;79;15;C_FLM_Schw_NB2_LBK12_c (?);08=initwert
+3006;79;79;240;C_FLM_Schw_E_LBK12_c (?);0B=initwert
+3006;80;80;15;C_FLM_Lim_LBK13_c (?);00=initwert
+3006;80;80;240;#Spare_LBK13_c (?);00=initwert
+3006;81;81;255;C_FLM_Fak_S1_LBK13_c (?);7F=initwert
+3006;82;82;255;C_FLM_Fak_S2_LBK13_c (?);7F=initwert
+3006;83;83;255;C_FLM_Fak_S3_LBK13_c (?);7F=initwert
+3006;84;84;15;C_FLM_Schw_B_LBK13_c (?);07=initwert
+3006;84;84;240;C_FLM_Schw_NB1_LBK13_c (?);07=initwert
+3006;85;85;15;C_FLM_Schw_NB2_LBK13_c (?);07=initwert
+3006;85;85;240;C_FLM_Schw_E_LBK13_c (?);07=initwert
+3006;86;86;15;C_FLM_Lim_LBK14_c (?);00=initwert
+3006;86;86;240;#Spare_LBK14_c (?);00=initwert
+3006;87;87;255;C_FLM_Fak_S1_LBK14_c (?);7F=initwert
+3006;88;88;255;C_FLM_Fak_S2_LBK14_c (?);7F=initwert
+3006;89;89;255;C_FLM_Fak_S3_LBK14_c (?);7F=initwert
+3006;90;90;15;C_FLM_Schw_B_LBK14_c (?);07=initwert
+3006;90;90;240;C_FLM_Schw_NB1_LBK14_c (?);07=initwert
+3006;91;91;15;C_FLM_Schw_NB2_LBK14_c (?);07=initwert
+3006;91;91;240;C_FLM_Schw_E_LBK14_c (?);07=initwert
+3008;0;0;1;DbgFctCodeLSE (?);00=inaktiv|01=aktiv
+3008;0;0;2;DbgFctCodeAWL (?);00=inaktiv|01=aktiv
+3008;0;0;4;DbgFctCodeWA (?);00=inaktiv|01=aktiv
+3008;0;0;8;DbgFctCodeASW (?);00=inaktiv|01=aktiv
+3008;0;0;240;UNBELEGT;00=initwert
+3008;1;2;255;UNBELEGT;0000=initwert
+3008;3;3;1;CTpmsMarket (?);00=EU|01=US
+3008;3;3;2;CPrewarnEnable (?);00=disable|01=enable
+3008;3;3;4;CStatInit (?);00=disable|01=enable
+3008;3;3;8;CPrewarnFuelstop (?);00=disable|01=enable
+3008;3;3;16;CPrewarnIgnition (?);00=disable|01=enable
+3008;3;3;32;CPrecReset (?);01=initwert
+3008;3;3;64;CWarnDelay (?);00=disable|01=enable
+3008;3;3;128;CTyrIdFiltGw (?);00=disable|01=enable
+3008;4;4;255;MinRcpf (?);50=initwert
+3008;5;5;255;MinRcpr (?);50=initwert
+3008;6;6;255;CalLrPDevMax (?);20=80kpa|28=100kpa
+3008;7;7;255;CPInitRangeMax (?);20=80kpa|50=200kpa
+3008;8;8;255;UiaSetLevelPc (?);14=20%|19=25%
+3008;9;9;255;Uia2SetLevelPc (?);19=25%
+3008;10;10;255;UNBELEGT;00=initwert
+3008;12;12;255;UNBELEGT;00=initwert
+3008;13;13;255;UiwSetLevelDistMin (?);08=20kPa|0C=30kPa
+3008;14;14;255;Uiw2SetLevelPc (?);14=initwert
+3008;15;15;255;UNBELEGT;00=initwert
+3008;16;16;255;CalTimeConfUiw (?);02=2Min|0A=10Min
+3008;17;17;255;CDtAmbPrewarn (?);0A=10K|C8=200K
+3008;18;18;1;CDelayPrewarnEnable (?);00=disable|01=enable
+3008;18;18;2;CRdcWarnConcept (?);00=disable|01=enable
+3008;18;18;252;UNBELEGT;00=initwert
+3008;19;19;255;CTRefShift (?);00=maximum compensation|64=no compensation
+300C;0;1;255;C_Werksnummer (?);
+300D;0;2;255;C_Haendlernummer (?);
+300D;3;5;255;C_Codierdatum (?);
+300E;0;7;255;CAF_ID (?);
+300F;0;131;255;SIGNATURE (?);

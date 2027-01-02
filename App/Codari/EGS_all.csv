@@ -1,0 +1,20 @@
+3000;0;0;7;UNBELEGT;00=initwert
+3000;0;0;8;Pochen (?);00=nicht_aktiv|01=aktiv
+3000;0;0;16;Segeln (?);00=nicht_aktiv|01=aktiv
+3000;0;0;32;MSA (?);00=nicht_aktiv_MSA2.2|01=aktiv_MSA2.1
+3000;0;0;64;Sportschalter_alt (?);00=nicht aktiv|01=aktiv
+3000;0;0;128;NIC_alt (?);00=aktiv|01=nicht_aktiv
+3000;1;1;1;Sportschalter (?);00=nicht aktiv|01=aktiv
+3000;1;1;2;Allrad (?);00=nicht_aktiv|01=aktiv
+3000;1;1;4;Baustand (?);00=ab_0713|01=vor_0713
+3000;1;1;8;UNBELEGT;00=initwert
+3000;1;1;16;MAB Variante (?);
+3000;1;1;32;Stop / Go (?);00=nicht_aktiv|01=aktiv
+3000;1;1;64;COS (?);00=aktiv|01=nicht_aktiv
+3000;1;1;128;LC (?);00=nicht_aktiv|01=aktiv
+3001;0;0;1;NIC (?);00=aktiv|01=nicht_aktiv
+3001;0;0;62;UNBELEGT;00=initwert
+3001;0;0;192;MIL_SCAN_TOOL (?);
+3001;1;1;255;UNBELEGT;00=initwert
+3002;0;7;255;CAF_ID (?);
+3003;0;131;255;SIGNATURE (?);
